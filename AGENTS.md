@@ -4,6 +4,14 @@ Free Indian card tools at `oriz.in/cards/`: card screener, compare, best card fo
 finder, reward value, fee waiver, forex markup, minimum-due interest and a CSV statement categorizer.
 Everything runs in the browser. Read `okf/index.md` first.
 
+## Location
+
+- This repo (`chirag127/oriz-cards`) is a Git submodule of the `oriz-apps` umbrella, at
+  `apps/oriz-cards/` (workspace path `repos/own/public/oriz-apps/apps/oriz-cards`, moved 2026-12-11).
+- Commit and push here first, then bump the pointer in `oriz-apps`.
+- The build reads nothing outside this folder. The kit tarballs are copied into `vendor/`; their source is
+  `../../../oriz-kit/.tarballs` (the `oriz-kit` repo, three folders up from here).
+
 ## Stack
 
 - Next.js 16.5.1 App Router, `output: 'export'`, `trailingSlash: true`, `basePath: '/cards'`, webpack build.

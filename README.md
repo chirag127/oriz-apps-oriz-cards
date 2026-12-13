@@ -13,4 +13,7 @@ pnpm build
 pnpm preview   # http://127.0.0.1:4325/cards/
 ```
 
+This repo is one app inside the [oriz-apps](https://github.com/chirag127/oriz-apps) umbrella, at
+`apps/oriz-cards/`. It builds on its own: the kit packages ship as tarballs in `vendor/`.
+
 See `AGENTS.md` and `okf/` for details. MIT licensed.
