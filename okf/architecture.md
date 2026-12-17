@@ -33,7 +33,7 @@ generated:
 Since 2026-12-11 this repo is a submodule of the `oriz-apps` umbrella at `apps/oriz-cards/` (it was
 `repos/own/public/oriz-cards` before). No script, config or workflow uses a path outside the repo. The oriz-kit
 tarballs live in `vendor/` (`file:` dependencies in `package.json` and `pnpm-workspace.yaml`); refresh them by
-copying from `../../../oriz-kit/.tarballs`.
+copying from `../../../oriz-misc/subs/oriz-kit/.tarballs`.
 
 ## Hosting
 

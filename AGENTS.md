@@ -10,7 +10,7 @@ Everything runs in the browser. Read `okf/index.md` first.
   `apps/oriz-cards/` (workspace path `repos/own/public/oriz-apps/apps/oriz-cards`, moved 2026-12-11).
 - Commit and push here first, then bump the pointer in `oriz-apps`.
 - The build reads nothing outside this folder. The kit tarballs are copied into `vendor/`; their source is
-  `../../../oriz-kit/.tarballs` (the `oriz-kit` repo, three folders up from here).
+  `../../../oriz-misc/subs/oriz-kit/.tarballs` (the `oriz-kit` repo, three folders up from here).
 
 ## Stack
 
