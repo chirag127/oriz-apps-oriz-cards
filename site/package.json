@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "description": "Free Indian card tools on oriz.in/cards: 2,900+ credit, debit, prepaid and forex cards, finder, compare, best card for your spend, reward value, fee waiver, lounge, forex and statement tools.",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "packageManager": "pnpm@12.28.0",
   "engines": {
