@@ -1,10 +1,9 @@
 ---
 type: Reference
-description: Origin, merge rules and quality labels of the oriz-cards card catalog.
+title: "Card data"
+description: "Origin, merge rules and quality labels of the oriz-cards card catalog."
 tags: [data, cards]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Card data

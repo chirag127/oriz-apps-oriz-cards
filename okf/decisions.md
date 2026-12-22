@@ -1,10 +1,9 @@
 ---
-type: Explanation
-description: Decisions behind oriz-cards (rebuild 2026-12-11, grill round 21).
+type: Policy
+title: "Decisions"
+description: "Decisions behind oriz-cards (rebuild 2026-12-11, grill round 21)."
 tags: [decisions]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Decisions

@@ -1,10 +1,9 @@
 ---
-type: Explanation
-description: Routes, build pipeline, data files and hosting of oriz-cards.
+type: Architecture
+title: "Architecture"
+description: "Routes, build pipeline, data files and hosting of oriz-cards."
 tags: [architecture]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Architecture
