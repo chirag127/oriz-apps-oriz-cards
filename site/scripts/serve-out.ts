@@ -2,7 +2,7 @@
 // html_handling "auto-trailing-slash" and not_found_handling "404-page". Used by Playwright.
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer, type ServerResponse } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
 
 const BASE = '/cards';
 const root = resolve(process.cwd(), process.argv[2] ?? 'out');
@@ -43,8 +43,15 @@ if (!existsSync(root)) {
 }
 
 createServer((req, res) => {
-  const url = new URL(req.url ?? '/', 'http://localhost');
-  const full = decodeURIComponent(url.pathname);
+  let url: URL;
+  let full: string;
+  try {
+    url = new URL(req.url ?? '/', 'http://localhost');
+    full = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400).end('Bad path');
+    return;
+  }
   if (full === BASE) {
     res.writeHead(307, { location: `${BASE}/${url.search}` }).end();
     return;
@@ -55,7 +62,8 @@ createServer((req, res) => {
   }
   const pathname = full.slice(BASE.length);
   const target = normalize(join(root, pathname));
-  if (!target.startsWith(root)) {
+  const fromRoot = relative(root, target);
+  if (fromRoot === '..' || fromRoot.startsWith(`..${sep}`) || isAbsolute(fromRoot)) {
     res.writeHead(400).end('Bad path');
     return;
   }

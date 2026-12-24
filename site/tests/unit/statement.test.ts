@@ -61,6 +61,32 @@ describe('parseStatementCsv', () => {
     expect(parseStatementCsv('').rows).toHaveLength(0);
   });
 
+  it.each(['Dr/Cr', 'Cr/Dr', 'Debit/Credit'])('reads amounts separately from the %s indicator', (header) => {
+    const s = parseStatementCsv(
+      `Date,Description,${header},Amount\n2026-11-01,SWIGGY,DR,500\n2026-11-02,REFUND,CR,200`,
+    );
+    expect(s.rows.map((row) => row.amount)).toEqual([500]);
+    expect(s.totalSpend).toBe(500);
+    expect(s.skippedCredits).toBe(1);
+  });
+
+  it('skips attached credit suffixes but accepts attached debit suffixes', () => {
+    const s = parseStatementCsv(
+      'Date,Description,Amount\n2026-11-01,REFUND,500CR\n2026-11-02,SWIGGY,200Dr',
+    );
+    expect(s.rows.map((row) => row.amount)).toEqual([200]);
+    expect(s.totalSpend).toBe(200);
+    expect(s.skippedCredits).toBe(1);
+  });
+
+  it('does not silently truncate malformed amounts into spend', () => {
+    const s = parseStatementCsv(
+      'Date,Description,Amount\n2026-11-01,SWIGGY,500oops\n2026-11-02,SWIGGY,500.25.75\n2026-11-03,SWIGGY,500.25',
+    );
+    expect(s.rows.map((row) => row.amount)).toEqual([500.25]);
+    expect(s.totalSpend).toBe(500.25);
+  });
+
   it('recomputes totals after a manual category change', () => {
     const s = parseStatementCsv(SAMPLE_STATEMENT_CSV);
     const edited = summarizeRows(

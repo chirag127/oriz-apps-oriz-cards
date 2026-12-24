@@ -60,14 +60,15 @@ function findColumn(headers: readonly string[], candidates: readonly string[]): 
 function parseAmount(raw: string | undefined): number | null {
   if (!raw) return null;
   const cleaned = raw.replace(/[₹,\s]/g, '').replace(/(?:dr|cr)$/i, '');
-  const n = Number.parseFloat(cleaned);
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(cleaned)) return null;
+  const n = Number(cleaned);
   return Number.isFinite(n) ? n : null;
 }
 
 function isCreditRow(rawAmount: string, typeVal: string): boolean {
   const t = typeVal.trim().toLowerCase();
   if (t === 'cr' || t === 'credit' || t === 'c') return true;
-  if (/\bcr\b/i.test(rawAmount)) return true;
+  if (/cr\s*$/i.test(rawAmount)) return true;
   return false;
 }
 
@@ -106,8 +107,8 @@ export function parseStatementCsv(csvText: string): StatementSummary {
   const dateCol = findColumn(headers, DATE_COLS);
   const descCol = findColumn(headers, DESC_COLS);
   const debitCol = findColumn(headers, DEBIT_COLS);
-  const amountCol = debitCol >= 0 ? debitCol : findColumn(headers, AMOUNT_COLS);
   const typeCol = findColumn(headers, TYPE_COLS);
+  const amountCol = debitCol >= 0 && debitCol !== typeCol ? debitCol : findColumn(headers, AMOUNT_COLS);
   const mccCol = findColumn(headers, MCC_COLS);
 
   const rows: StatementRow[] = [];

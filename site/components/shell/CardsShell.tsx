@@ -28,7 +28,7 @@ export function CardsShell({ nav, footer, brandIcon, children }: CardsShellProps
         footer={footer}
         search={{
           bundlePath: `${BASE_PATH}/pagefind/`,
-          placeholder: 'Search cards and tools...',
+          placeholder: 'Search cards and tools…',
           onNavigate: (url) => {
             if (url.startsWith('http://') || url.startsWith('https://')) {
               window.location.assign(url);

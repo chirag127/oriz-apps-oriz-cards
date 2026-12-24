@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz Cards knowledge
 description: Architecture, data and decisions for the oriz-cards site (Indian card tools on oriz.in/cards).
-license: "AGPL-3.0-or-later"
+license: "MIT"
 ---
 
 # Oriz Cards knowledge
