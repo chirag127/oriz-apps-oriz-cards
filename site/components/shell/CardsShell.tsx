@@ -1,6 +1,7 @@
 'use client';
 
-import { SiteShell as KitShell, type SiteFooterProps, type SiteNav } from '@chirag127/layout';
+import type { SiteFooterProps, SiteNav } from '@chirag127/layout';
+import { OrizPageFrame } from '@chirag127/oriz-shell/react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
@@ -13,20 +14,39 @@ interface CardsShellProps {
   readonly children: ReactNode;
 }
 
-/** Client wrapper around @chirag127/layout SiteShell using next/link and basePath-aware search navigation. */
+/** Maintained frame with Next links and basePath-aware indexed search. */
 export function CardsShell({ nav, footer, brandIcon, children }: CardsShellProps) {
   const pathname = usePathname() ?? '/';
   const router = useRouter();
 
   return (
     <div className="oriz-shell">
-      <KitShell
-        brand={{ name: 'Oriz Cards', href: '/', icon: brandIcon }}
-        nav={nav}
+      <OrizPageFrame
+        sidebar={{
+          label: nav.label,
+          items: [...(nav.items ?? []), ...(nav.bottomItems ?? [])].map((item) => ({
+            label: item.title,
+            href: item.href,
+          })),
+          groups: nav.groups?.map((group) => ({
+            label: group.title,
+            collapsible: true,
+            open: group.defaultOpen,
+            items: group.items.map((item) => ({ label: item.title, href: item.href })),
+          })),
+        }}
         currentPath={pathname}
         linkComponent={Link}
-        footer={footer}
-        search={{
+        footer={{
+          name: footer.brandName ?? 'Oriz Cards',
+          blurb: footer.tagline ?? '',
+          columns: footer.columns?.map((column) => ({
+            title: column.title,
+            items: column.items.map((item) => ({ label: item.title, href: item.href })),
+          })),
+          bottom: footer.bottom,
+        }}
+        header={{ name: 'Oriz Cards', homeHref: '/', brandIcon, search: {
           bundlePath: `${BASE_PATH}/pagefind/`,
           placeholder: 'Search cards and tools…',
           onNavigate: (url) => {
@@ -37,11 +57,10 @@ export function CardsShell({ nav, footer, brandIcon, children }: CardsShellProps
               router.push(stripped);
             }
           },
-        }}
-        mainClassName="block"
+        } }}
       >
         {children}
-      </KitShell>
+      </OrizPageFrame>
     </div>
   );
 }
