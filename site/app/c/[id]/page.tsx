@@ -1,9 +1,9 @@
-import { breadcrumbListJsonLd, JsonLd } from '@chirag127/seo';
+import { breadcrumbListJsonLd, JsonLd } from '@chirag127/oriz-seo';
+import { Alert } from '@chirag127/oriz-ui/alert';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CardDetail } from '@/components/cards/CardDetail';
 import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
-import { Alert } from '@/components/ui/primitives';
 import { inr } from '@/lib/cards/format';
 import { getCardById, loadAllCards } from '@/lib/cards/loader';
 import { hasStaticPage, issuerHref } from '@/lib/cards/paths';

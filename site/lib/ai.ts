@@ -5,8 +5,8 @@ import {
   type AiSettingsStore,
   createAiSettingsStore,
   createSettingsClient,
-} from '@chirag127/ai-settings';
-import type { AiClient } from '@chirag127/oz-ai';
+} from '@chirag127/oriz-ai-settings';
+import type { AiClient } from '@chirag127/oriz-ai';
 
 /**
  * Every optional AI helper in Oriz Cards, with its privacy floor. Helpers that see the user's own money
@@ -32,7 +32,7 @@ export function aiFeature(id: AiFeatureId): AiFeature {
 let cachedStore: AiSettingsStore | null = null;
 let cachedClient: (AiClient & { dispose(): void }) | null = null;
 
-/** Shared browser singleton for @chirag127/ai-settings store, synced with localStorage. */
+/** Shared browser singleton for @chirag127/oriz-ai-settings store, synced with localStorage. */
 export function getAiSettingsStore(): AiSettingsStore {
   if (!cachedStore) {
     cachedStore = createAiSettingsStore();
@@ -40,7 +40,7 @@ export function getAiSettingsStore(): AiSettingsStore {
   return cachedStore;
 }
 
-/** Shared browser singleton for @chirag127/oz-ai client backed by the settings store (default chain). */
+/** Shared browser singleton for @chirag127/oriz-ai client backed by the settings store (default chain). */
 export function getAiClient(): AiClient {
   if (!cachedClient) {
     cachedClient = createSettingsClient(getAiSettingsStore());

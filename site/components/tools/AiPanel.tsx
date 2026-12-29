@@ -1,10 +1,10 @@
 'use client';
 
-import { AiAssist, privacyFor, useAiSettings } from '@chirag127/ai-settings';
-import { AI_THIRD_PARTY_NOTICE, type Privacy } from '@chirag127/oz-ai';
+import { AI_THIRD_PARTY_NOTICE, type Privacy } from '@chirag127/oriz-ai';
+import { AiAssist, privacyFor, useAiSettings } from '@chirag127/oriz-ai-settings';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { SparklesIcon } from 'lucide-react';
 import { useId, useState } from 'react';
-import { Textarea } from '@/components/ui/fields';
 import { type AiFeatureId, aiFeature, getAiClient, getAiSettingsStore } from '@/lib/ai';
 import { YMYL_DISCLAIMER } from '@/lib/site';
 

@@ -1,13 +1,13 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect } from '@chirag127/oriz-ui/native-select';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { ConfidenceBadge, LoadState } from '@/components/cards/bits';
-import { Button } from '@/components/ui/button';
-import { Input, Label } from '@/components/ui/fields';
-import { NativeSelect } from '@/components/ui/primitives';
 import { useCardIndex } from '@/lib/cards/client-data';
-import { MAX_COMPARE } from '@/lib/cards/engine';
 import { inr, pct, TYPE_LABEL, visits } from '@/lib/cards/format';
 import { cardHref, compareHref } from '@/lib/cards/paths';
 import {
@@ -18,7 +18,7 @@ import {
   type ScreenerFilters,
   type SortKey,
 } from '@/lib/cards/screener';
-import { CARD_TYPES, type CardType } from '@/lib/cards/types';
+import { CARD_TYPES, type CardType, MAX_COMPARE } from '@/lib/cards/types';
 
 const PAGE = 30;
 
@@ -182,7 +182,7 @@ export default function FinderTool() {
           <Link className="font-medium underline" href={compareHref(picked)}>
             Compare now
           </Link>
-          <Button variant="ghost" size="sm" onClick={() => setPicked([])}>
+          <Button type="button" variant="ghost" size="sm" onClick={() => setPicked([])}>
             Clear
           </Button>
         </div>
@@ -234,7 +234,7 @@ export default function FinderTool() {
         ))}
       </ul>
       {results.length > limit && (
-        <Button variant="outline" onClick={() => setLimit((n) => n + PAGE)}>
+        <Button type="button" variant="outline" onClick={() => setLimit((n) => n + PAGE)}>
           Show {Math.min(PAGE, results.length - limit)} more
         </Button>
       )}

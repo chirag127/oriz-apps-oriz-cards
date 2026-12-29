@@ -1,8 +1,9 @@
-import { JsonLd } from '@chirag127/seo';
+import { JsonLd } from '@chirag127/oriz-seo';
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Badge } from '@chirag127/oriz-ui/badge';
 import { ArrowRightIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Alert, Badge } from '@/components/ui/primitives';
 import { getIssuers, getPopularPairs, loadAllCards } from '@/lib/cards/loader';
 import { compareHref, issuerHref } from '@/lib/cards/paths';
 import { CARD_TOOL_GROUPS, CARD_TOOLS, toolHref } from '@/lib/cards/registry';

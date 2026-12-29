@@ -1,7 +1,7 @@
 'use client';
 
-import type { SiteFooterProps, SiteNav } from '@chirag127/layout';
-import { OrizPageFrame } from '@chirag127/oriz-shell/react';
+import type { SiteFooterProps, SiteNav } from '@chirag127/oriz-layout';
+import { OrizPageFrame } from '@chirag127/oriz-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
@@ -46,18 +46,23 @@ export function CardsShell({ nav, footer, brandIcon, children }: CardsShellProps
           })),
           bottom: footer.bottom,
         }}
-        header={{ name: 'Oriz Cards', homeHref: '/', brandIcon, search: {
-          bundlePath: `${BASE_PATH}/pagefind/`,
-          placeholder: 'Search cards and tools…',
-          onNavigate: (url) => {
-            if (url.startsWith('http://') || url.startsWith('https://')) {
-              window.location.assign(url);
-            } else {
-              const stripped = url.startsWith(BASE_PATH) ? url.slice(BASE_PATH.length) || '/' : url;
-              router.push(stripped);
-            }
+        header={{
+          name: 'Oriz Cards',
+          homeHref: '/',
+          brandIcon,
+          search: {
+            bundlePath: `${BASE_PATH}/pagefind/`,
+            placeholder: 'Search cards and tools…',
+            onNavigate: (url) => {
+              if (url.startsWith('http://') || url.startsWith('https://')) {
+                window.location.assign(url);
+              } else {
+                const stripped = url.startsWith(BASE_PATH) ? url.slice(BASE_PATH.length) || '/' : url;
+                router.push(stripped);
+              }
+            },
           },
-        } }}
+        }}
       >
         {children}
       </OrizPageFrame>

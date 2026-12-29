@@ -1,4 +1,5 @@
-import { Alert, Badge } from '@/components/ui/primitives';
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Badge } from '@chirag127/oriz-ui/badge';
 import { CONFIDENCE_HELP, CONFIDENCE_LABEL } from '@/lib/cards/format';
 import type { Confidence } from '@/lib/cards/types';
 

@@ -1,3 +1,4 @@
+export const MAX_COMPARE = 4;
 export const CARD_TYPES = ['credit', 'debit', 'prepaid', 'forex', 'corporate'] as const;
 export type CardType = (typeof CARD_TYPES)[number];
 export type Confidence = 'high' | 'medium' | 'low';

@@ -43,8 +43,8 @@ export default function PrivacyPage() {
       <section className="space-y-2">
         <h2 className="text-xl font-semibold">4. Analytics and ads</h2>
         <p className="text-sm text-muted-foreground">
-          Cloudflare Web Analytics counts page views without cookies. Other analytics and ads load only after
-          you accept them in the consent banner, and never inside AI answer panels.
+          Analytics and advertising are inactive in this version. No analytics or advertising consent banner
+          is shown.
         </p>
       </section>
       <section className="space-y-2">

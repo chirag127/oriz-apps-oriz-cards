@@ -1,13 +1,13 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Button } from '@chirag127/oriz-ui/button';
 import { UploadIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Stat } from '@/components/cards/bits';
 import { AiPanel } from '@/components/tools/AiPanel';
-import { Button } from '@/components/ui/button';
-import { Alert } from '@/components/ui/primitives';
 import { CATEGORY_LABEL } from '@/lib/cards/engine';
 import { inr } from '@/lib/cards/format';
 import {
@@ -76,7 +76,7 @@ export default function StatementTool() {
         </p>
         <p className="text-xs text-muted-foreground">The file is read in this tab. Nothing is uploaded.</p>
       </div>
-      <Button variant="outline" onClick={() => load(SAMPLE_STATEMENT_CSV, 'sample.csv')}>
+      <Button type="button" variant="outline" onClick={() => load(SAMPLE_STATEMENT_CSV, 'sample.csv')}>
         Load sample statement
       </Button>
       {error && <Alert variant="destructive">{error}</Alert>}

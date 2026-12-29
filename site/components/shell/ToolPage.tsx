@@ -1,11 +1,12 @@
-import { AdSlot } from '@chirag127/ads';
-import { JsonLd } from '@chirag127/seo';
+import { AdSlot } from '@chirag127/oriz-ads';
+import { JsonLd } from '@chirag127/oriz-seo';
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Badge } from '@chirag127/oriz-ui/badge';
 import { ArrowRightIcon, ShieldCheckIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { type ReactNode, Suspense } from 'react';
 import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
-import { Alert, Badge } from '@/components/ui/primitives';
 import { type CardToolSlug, getCardTool, getRelatedCardTools, toolHref } from '@/lib/cards/registry';
 import { buildPageMetadata, buildToolJsonLd, type Crumb, YMYL_DISCLAIMER } from '@/lib/site';
 

@@ -1,6 +1,6 @@
+import { Badge } from '@chirag127/oriz-ui/badge';
 import Link from 'next/link';
 import { ConfidenceBadge } from '@/components/cards/bits';
-import { Badge } from '@/components/ui/primitives';
 import { CATEGORY_LABEL } from '@/lib/cards/engine';
 import { explainCard } from '@/lib/cards/explainer';
 import { inr, NOT_KNOWN, pct, STATUS_LABEL, TYPE_SINGULAR, visits } from '@/lib/cards/format';

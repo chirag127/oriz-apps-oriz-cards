@@ -1,10 +1,10 @@
 'use client';
 
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect } from '@chirag127/oriz-ui/native-select';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { ConfidenceBadge, LoadState, NumberField } from '@/components/cards/bits';
-import { Label } from '@/components/ui/fields';
-import { NativeSelect } from '@/components/ui/primitives';
 import { useCardIndex } from '@/lib/cards/client-data';
 import { loungeCards } from '@/lib/cards/engine';
 import { inr, TYPE_LABEL, visits } from '@/lib/cards/format';

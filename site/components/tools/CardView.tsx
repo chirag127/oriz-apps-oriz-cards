@@ -1,8 +1,8 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
 import { useEffect, useState } from 'react';
 import { CardDetail } from '@/components/cards/CardDetail';
-import { Alert } from '@/components/ui/primitives';
 import { fetchIssuerCards } from '@/lib/cards/client-data';
 import type { CardDoc } from '@/lib/cards/types';
 

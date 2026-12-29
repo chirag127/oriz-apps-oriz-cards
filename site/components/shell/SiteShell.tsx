@@ -1,4 +1,4 @@
-import type { NavGroup, SiteNav } from '@chirag127/layout';
+import type { NavGroup, SiteNav } from '@chirag127/oriz-layout';
 import type { ReactNode } from 'react';
 import { CARD_TOOL_GROUPS, CARD_TOOLS, toolHref } from '@/lib/cards/registry';
 import { CardsShell } from './CardsShell';

@@ -1,6 +1,5 @@
 // Filter, sort and URL-selection helpers for the card screener and compare tool.
-import { MAX_COMPARE } from './engine.ts';
-import type { CardType, IndexCard } from './types.ts';
+import { type CardType, type IndexCard, MAX_COMPARE } from './types.ts';
 
 export type FeeBand = 'any' | 'free' | '500' | '1500' | '5000' | 'waivable';
 export type LoungeMode = 'any' | 'domestic' | 'international' | 'both';

@@ -1,9 +1,10 @@
 'use client';
 
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
 import { SearchIcon } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
-import { Input, Label } from '@/components/ui/fields';
-import { Badge } from '@/components/ui/primitives';
 import type { IndexCard } from '@/lib/cards/types';
 
 interface CardPickerProps {

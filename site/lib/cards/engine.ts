@@ -366,8 +366,6 @@ export function loungeCards(cards: readonly IndexCard[], f: LoungeFilters): Inde
 
 // ---------- Compare ----------
 
-export const MAX_COMPARE = 4;
-
 export interface CompareRow {
   readonly label: string;
   readonly values: readonly (number | string | boolean | null)[];

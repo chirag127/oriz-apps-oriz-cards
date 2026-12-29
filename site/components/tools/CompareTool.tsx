@@ -1,17 +1,18 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
 import { XIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { LoadState } from '@/components/cards/bits';
 import { CardPicker } from '@/components/cards/CardPicker';
 import { AiPanel } from '@/components/tools/AiPanel';
-import { Button } from '@/components/ui/button';
 import { useCardIndex } from '@/lib/cards/client-data';
-import { bestColumns, type CompareRow, compareRows, compareSummary, MAX_COMPARE } from '@/lib/cards/engine';
+import { bestColumns, type CompareRow, compareRows, compareSummary } from '@/lib/cards/engine';
 import { inr, NOT_KNOWN, pct, visits } from '@/lib/cards/format';
 import { cardHref, compareHref } from '@/lib/cards/paths';
 import { parseCompareIds } from '@/lib/cards/screener';
+import { MAX_COMPARE } from '@/lib/cards/types';
 
 export interface PairLink {
   readonly title: string;
@@ -100,7 +101,7 @@ export default function CompareTool({ pairs }: { readonly pairs: readonly PairLi
               <input type="checkbox" checked={onlyDiff} onChange={(e) => setOnlyDiff(e.target.checked)} />
               Show differences only
             </label>
-            <Button variant="ghost" size="sm" onClick={() => update([])}>
+            <Button type="button" variant="ghost" size="sm" onClick={() => update([])}>
               Clear all
             </Button>
           </div>

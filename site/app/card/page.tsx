@@ -1,7 +1,7 @@
+import { Alert } from '@chirag127/oriz-ui/alert';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import CardView from '@/components/tools/CardView';
-import { Alert } from '@/components/ui/primitives';
 import { buildPageMetadata, YMYL_DISCLAIMER } from '@/lib/site';
 
 export const metadata: Metadata = buildPageMetadata({
