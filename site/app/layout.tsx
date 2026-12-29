@@ -19,7 +19,6 @@ export const viewport: Viewport = {
 
 const INIT_SCRIPT = `${themeInitScript};${adsInitScript}`;
 
-
 export default function RootLayout({ children }: { readonly children: ReactNode }) {
   return (
     <html lang="en-IN" suppressHydrationWarning>
