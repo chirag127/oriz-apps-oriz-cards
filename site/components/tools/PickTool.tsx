@@ -30,19 +30,28 @@ export default function PickTool() {
   const [visitsUsed, setVisitsUsed] = useState(0);
   const [visitValue, setVisitValue] = useState(1000);
 
-  // The statement tool hands over its monthly totals in the query string (?online=8000&dining=...).
+  // Statement totals stay in the fragment, which is not sent in HTTP requests or referrers.
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    const next: SpendProfile = {};
-    let found = false;
-    for (const cat of SPEND_CATEGORIES) {
-      const n = Number.parseFloat(q.get(cat) ?? '');
-      if (Number.isFinite(n) && n >= 0) {
-        next[cat] = n;
-        found = true;
+    const readFragment = () => {
+      const params = new URLSearchParams(window.location.hash.slice(1));
+      const next: SpendProfile = {};
+      let found = false;
+      for (const cat of SPEND_CATEGORIES) {
+        const n = Number.parseFloat(params.get(cat) ?? '');
+        if (Number.isFinite(n) && n >= 0) {
+          next[cat] = n;
+          found = true;
+        }
       }
-    }
-    if (found) setSpend(next);
+      setSpend(found ? next : DEFAULT_SPEND);
+    };
+    readFragment();
+    window.addEventListener('hashchange', readFragment);
+    window.addEventListener('popstate', readFragment);
+    return () => {
+      window.removeEventListener('hashchange', readFragment);
+      window.removeEventListener('popstate', readFragment);
+    };
   }, []);
 
   const result = useMemo(

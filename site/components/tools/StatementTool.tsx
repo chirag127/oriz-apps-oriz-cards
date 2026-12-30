@@ -54,7 +54,7 @@ export default function StatementTool() {
     setSummary(summarizeRows(rows, summary.skippedCredits));
   };
 
-  const pickQuery = summary
+  const pickFragment = summary
     ? SPEND_CATEGORIES.filter((c) => (summary.monthly[c] ?? 0) > 0)
         .map((c) => `${c}=${summary.monthly[c]}`)
         .join('&')
@@ -97,7 +97,7 @@ export default function StatementTool() {
                 <Stat key={c} label={CATEGORY_LABEL[c]} value={inr(summary.byCategory[c])} />
               ))}
           </div>
-          <Link className="inline-block text-sm font-medium underline" href={`/pick/?${pickQuery}`}>
+          <Link className="inline-block text-sm font-medium underline" href={`/pick/#${pickFragment}`}>
             Find best cards for this spend
           </Link>
           <div className="overflow-x-auto rounded-lg border">

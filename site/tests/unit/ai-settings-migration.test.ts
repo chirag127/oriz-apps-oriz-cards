@@ -1,5 +1,7 @@
-import { createAiSettingsStore, SETTINGS_KEY } from '@chirag127/oriz-ai-settings';
-import { describe, expect, it } from 'vitest';
+import { PROVIDERS, type ProviderId } from '@chirag127/oriz-ai';
+import { createAiSettingsStore, createSettingsClient, privacyFor, SETTINGS_KEY } from '@chirag127/oriz-ai-settings';
+import { describe, expect, it, vi } from 'vitest';
+import { aiFeature } from '@/lib/ai';
 
 function storedSettings(order: string[]) {
   const values = new Map<string, string>([
@@ -54,5 +56,48 @@ describe('AI settings schema-2 adoption', () => {
     expect(settings.order.indexOf('g4f')).toBeLessThan(settings.order.indexOf('ollama'));
     expect(settings.order.indexOf('ollama')).toBeLessThan(settings.order.indexOf('groq'));
     expect(settings.order.indexOf('groq')).toBeLessThan(settings.order.indexOf('llm7'));
+  });
+});
+
+describe('Cards privacy floors with migrated settings', () => {
+  it.each(['cards.pick', 'cards.rewards', 'cards.interest', 'cards.statement'] as const)(
+    'keeps %s away from unknown-logging and remote Ollama destinations',
+    async (featureId) => {
+      const store = storedSettings(['pollinations', 'ollama']);
+      const enabled = Object.fromEntries(PROVIDERS.map(({ id }) => [id, id === 'pollinations' || id === 'ollama'])) as Partial<Record<ProviderId, boolean>>;
+      store.update({ enabled, ollamaUrl: 'https://remote.example.invalid', models: { ollama: 'synthetic-model' } });
+      const fetch = vi.fn<typeof globalThis.fetch>();
+      const client = createSettingsClient(store, { fetch, storage: null, defaultRetries: 0 });
+      const feature = aiFeature(featureId);
+      const privacy = privacyFor(store.get(), feature.id, feature.floor);
+      try {
+        await expect(client.chat({ messages: [{ role: 'user', content: 'synthetic numbers' }], privacy }).text).rejects.toThrow();
+        expect(fetch).not.toHaveBeenCalled();
+      } finally {
+        client.dispose();
+      }
+    },
+  );
+
+  it('sends a local-floor statement request only to loopback without following redirects', async () => {
+    const store = storedSettings(['ollama']);
+    const enabled = Object.fromEntries(PROVIDERS.map(({ id }) => [id, id === 'ollama'])) as Partial<Record<ProviderId, boolean>>;
+    store.update({ enabled, ollamaUrl: 'http://127.0.0.1:11434', models: { ollama: 'synthetic-model' } });
+    const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(
+      new Response(JSON.stringify({ choices: [{ message: { content: 'synthetic result' } }] }), {
+        headers: { 'content-type': 'application/json' },
+      }),
+    );
+    const client = createSettingsClient(store, { fetch, storage: null, defaultRetries: 0 });
+    const feature = aiFeature('cards.statement');
+    try {
+      const privacy = privacyFor(store.get(), feature.id, feature.floor);
+      await expect(client.chat({ messages: [{ role: 'user', content: 'synthetic statement' }], privacy }).text).resolves.toBe('synthetic result');
+      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(fetch.mock.calls[0]?.[0]).toBe('http://127.0.0.1:11434/v1/chat/completions');
+      expect(fetch.mock.calls[0]?.[1]?.redirect).toBe('error');
+    } finally {
+      client.dispose();
+    }
   });
 });
